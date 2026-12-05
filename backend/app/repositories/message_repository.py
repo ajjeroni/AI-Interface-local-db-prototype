@@ -21,7 +21,7 @@ def get_messages(conversation_id: int):
             """
             SELECT * FROM messages
             WHERE conversation_id = ?
-            ORDER BY id ASC
+            ORDER BY message_id ASC
             """,
             (conversation_id,)
         )

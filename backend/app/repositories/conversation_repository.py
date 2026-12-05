@@ -14,7 +14,7 @@ def create_conversation() -> int:
 def get_conversation(conversation_id: int):
     with closing(get_connection()) as conn:
         cursor = conn.execute(
-            "SELECT * FROM conversations WHERE id = ?",
+            "SELECT * FROM conversations WHERE conversation_id = ?",
             (conversation_id,)
         )
 
