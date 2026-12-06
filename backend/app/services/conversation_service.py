@@ -17,7 +17,7 @@ def get_conversation(conversation_id: int):
     )
 
     if conversation is None:
-        raise ValueError("Conversation not found")
+        raise ConversationNotFoundError("Conversation not found")
 
     return conversation
 
@@ -32,7 +32,7 @@ def send_message(conversation_id: int, content: str):
     get_conversation(conversation_id)
 
     if not content.strip():
-        raise ValueError("Message cannot be empty")
+        raise EmptyMessageError("Message cannot be empty")
 
     message_repository.create_message(
         conversation_id, "user", content
@@ -57,3 +57,11 @@ def send_message(conversation_id: int, content: str):
     )
 
     return response
+
+
+class ConversationNotFoundError(Exception):
+    pass
+
+
+class EmptyMessageError(Exception):
+    pass
