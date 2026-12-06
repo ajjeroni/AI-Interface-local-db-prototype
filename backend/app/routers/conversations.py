@@ -1,4 +1,4 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException
 from app.services import conversation_service
 
 router = APIRouter(
@@ -15,5 +15,10 @@ def get_conversations():
     return conversation_service.get_conversations()
 
 
-# @router.get("")
-# def get_conversation():
+@router.get("/{conversation_id}")
+def get_conversation(conversation_id: int):
+    try:
+        return conversation_service.get_conversation(conversation_id)
+    except conversation_service.ConversationNotFoundError as e:
+        raise HTTPException(status_code=404, detail=str(e))
+
